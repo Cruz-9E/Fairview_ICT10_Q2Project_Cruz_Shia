@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>O.B. Montessori Center | Grade Calculator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+        body {
+            font-family: "Montserrat", sans-serif;
+            background-color: white;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .calculator-container {
+            display: flex;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+
+        .calculator-card {
+            background-color: #b4a7d7;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #570d90;
+            font-size: 30px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .input-group-field {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .custom-label,
+        .subject-label {
+            background-color: #570d90;
+            color: white;
+            padding: 8px 10px;
+            border-radius: 4px 0 0 4px;
+            margin-right: 0;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            flex-shrink: 0;
+            width: 100px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .subject-label {
+            width: 80px;
+        }
+
+        .subject-input {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .subject-field {
+            display: flex;
+            align-items: center;
+            width: 48%;
+        }
+
+        .form-control {
+            border-left: none;
+            border-radius: 0 4px 4px 0;
+            height: 38px;
+        }
+
+        .btn-calculate {
+            width: 100%;
+            padding: 10px;
+            background-color: #570d90;
+            border: none;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .btn-calculate:hover {
+            background-color: #3f0967;
+        }
+
+        #gwa_output_section {
+            display: none;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .output-box-name-grades {
+            background-color: white;
+            color: black;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-left: 8px solid #570d90;
+        }
+
+        #student_info {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            padding-left: 5px;
+        }
+
+        #summary {
+            font-size: 14px;
+            white-space: pre-wrap;
+            border: none;
+            background-color: transparent;
+            padding: 0;
+            margin: 0;
+            line-height: 1.6;
+            padding-left: 5px;
+        }
+
+        #output {
+            background-color: #e9e4f5;
+            color: #570d90;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        nav {
+            background: #570d90;
+            height: 80px;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            float: left;
+            height: 80px;
+            padding: 0 50px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 60px;
+            margin-right: 15px;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            line-height: normal;
+        }
+
+        nav ul {
+            float: right;
+            margin-right: 20px;
+        }
+
+        nav ul li {
+            display: inline-block;
+            line-height: 80px;
+            margin: 0 5px;
+        }
+
+        nav ul li a {
+            color: white;
+            font-size: 16px;
+            padding: 7px 13px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        a.active,
+        nav ul li a:hover {
+            background: #2f0b70;
+            transition: .5s;
+            color: white;
+        }
+
+        #check {
+            display: none;
+        }
+
+        .checkbtn {
+            font-size: 30px;
+            color: white;
+            float: right;
+            line-height: 80px;
+            margin-right: 40px;
+            cursor: pointer;
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .checkbtn {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                width: 100%;
+                height: 100vh;
+                background: #460977;
+                top: 80px;
+                left: -100%;
+                text-align: center;
+                transition: all .5s;
+                z-index: 99;
+            }
+
+            nav ul li {
+                display: block;
+                margin: 50px 0;
+                line-height: 30px;
+            }
+
+            nav ul li a {
+                font-size: 20px;
+            }
+
+            #check:checked~ul {
+                left: 0;
+            }
+
+            .logo-link {
+                padding: 0 20px;
+            }
+
+            .logo-img {
+                height: 50px;
+                margin-right: 10px;
+            }
+
+            .logo-text {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <input type="checkbox" id="check">
+        <label for="check" class="checkbtn">
+            <i class="fas fa-bars"></i>
+        </label>
+
+        <a href="index.html" class="logo-link">
+            <img src="logo.png" alt="O.B. Montessori Center Logo" class="logo-img">
+            <span class="logo-text">O.B. Montessori Center</span>
+        </a>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a class="active" href="grades.html">Grade Calculator</a></li>
+            <li><a href="clubs.html">Clubs</a></li>
+        </ul>
+    </nav>
+    <br><br><br>
+    <div class="calculator-container">
+        <div class="calculator-card">
+            <h1>Student Grade Calculator</h1>
+            <div class="input-group-field">
+                <label for="first_name" class="custom-label">First Name</label>
+                <input type="text" class="form-control" id="first_name" placeholder="First Name" />
+            </div>
+            <div class="input-group-field">
+                <label for="last_name" class="custom-label">Last Name</label>
+                <input type="text" class="form-control" id="last_name" placeholder="Last Name" />
+            </div>
+            <p style="text-align: left; font-weight: 500; margin-top: 10px;">Enter your grades:</p>
+            <div class="subject-input">
+                <div class="subject-field">
+                    <label for="sci" class="subject-label">Science</label>
+                    <input type="number" class="form-control grade-input" id="sci" placeholder="Grade" />
+                </div>
+                <div class="subject-field">
+                    <label for="math" class="subject-label">Math</label>
+                    <input type="number" class="form-control grade-input" id="math" placeholder="Grade" />
+                </div>
+            </div>
+            <div class="subject-input">
+                <div class="subject-field">
+                    <label for="eng" class="subject-label">English</label>
+                    <input type="number" class="form-control grade-input" id="eng" placeholder="Grade" />
+                </div>
+                <div class="subject-field">
+                    <label for="fil" class="subject-label">Filipino</label>
+                    <input type="number" class="form-control grade-input" id="fil" placeholder="Grade" />
+                </div>
+            </div>
+            <div class="subject-input">
+                <div class="subject-field">
+                    <label for="ict" class="subject-label">ICT</label>
+                    <input type="number" class="form-control grade-input" id="ict" placeholder="Grade" />
+                </div>
+                <div class="subject-field">
+                    <label for="pe" class="subject-label">PE</label>
+                    <input type="number" class="form-control grade-input" id="pe" placeholder="Grade" />
+                </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-calculate" py-click="general_weighted_average">Calculate
+                GWA</button>
+            <div id="gwa_output_section">
+                <div class="output-box-name-grades">
+                    <p id="student_info"></p>
+                    <pre id="summary"></pre>
+                </div>
+                <div id="output"></div>
+            </div>
+        </div>
+    </div>
+    <script type="py" src="grades.py"></script>
+</body>
+
+</html>
